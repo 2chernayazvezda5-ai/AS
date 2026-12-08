@@ -4,10 +4,27 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * Testes unitários da classe {@link Calculadora}.
+ * <p>
+ * Cada teste imprime a entrada utilizada, o resultado esperado e o obtido.
+ *
+ * @author Matheus R. Teixeira
+ * @version 2.0
+ */
 public class TesteCalculadora {
 
     private final Calculadora calculadora = new Calculadora();
 
+    /**
+     * Executa um cenário de teste, imprime os dados e valida o resultado.
+     *
+     * @param nome     nome do cenário
+     * @param a        primeiro operando
+     * @param b        segundo operando
+     * @param op       operador
+     * @param esperado resultado esperado
+     */
     private void executar(String nome, int a, int b, String op, String esperado) {
         String obtido = calculadora.calc(a, b, op);
         System.out.println("[" + nome + "] entrada: " + a + " " + op + " " + b
