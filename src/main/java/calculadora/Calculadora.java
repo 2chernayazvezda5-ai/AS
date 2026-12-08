@@ -2,24 +2,39 @@ package calculadora;
 
 public class Calculadora {
 
-    public String calc(int a, int b, String op) {
-        if (op == null) {
-            return "Erro: operação inválida";
+    private static final String MSG_OPERACAO_INVALIDA = "Erro: operação inválida";
+    private static final String MSG_DIVISAO_POR_ZERO = "Erro: divisão por zero";
+
+    public String calc(int a, int b, String operador) {
+        if (operador == null) {
+            return MSG_OPERACAO_INVALIDA;
         }
-        if (op.equals("+")) {
-            return String.valueOf(a + b);
-        } else if (op.equals("-")) {
-            return String.valueOf(a - b);
-        } else if (op.equals("*")) {
-            return String.valueOf(a * b);
-        } else if (op.equals("/")) {
-            if (b == 0) {
-                return "Erro: divisão por zero";
-            } else {
-                return String.valueOf((double) a / b);
-            }
-        } else {
-            return "Erro: operação inválida";
+
+        return switch (operador) {
+            case "+" -> String.valueOf(somar(a, b));
+            case "-" -> String.valueOf(subtrair(a, b));
+            case "*" -> String.valueOf(multiplicar(a, b));
+            case "/" -> dividir(a, b);
+            default -> MSG_OPERACAO_INVALIDA;
+        };
+    }
+
+    private int somar(int a, int b) {
+        return a + b;
+    }
+
+    private int subtrair(int a, int b) {
+        return a - b;
+    }
+
+    private int multiplicar(int a, int b) {
+        return a * b;
+    }
+
+    private String dividir(int dividendo, int divisor) {
+        if (divisor == 0) {
+            return MSG_DIVISAO_POR_ZERO;
         }
+        return String.valueOf((double) dividendo / divisor);
     }
 }
